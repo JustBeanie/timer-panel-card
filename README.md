@@ -18,7 +18,7 @@ countdown and progress bar when running, and the device's status alongside it.
 ![Timer Panel Card preview: running on the left, idle on the right](docs/card.svg)
 
 [![Open Timer Panel Card in Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend)
-[![cortisol: low](.github/low-cortisol.svg)](CONTRIBUTING.md#using-ai-tools)
+[![cortisol: low](https://img.shields.io/badge/cortisol-low-6B8F71?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTQgMjFjLS42LTYgMi4yLTExLjYgOS0xNC41IDMtMS4zIDUuOC0xLjYgNy0xLjUuNCA0LjgtMS4yIDkuNi01IDEyLjQtMi43IDItNiAyLjYtOC42IDIuMUw0IDIxem0yLjItMi4zYzIuNi0zLjggNi02LjcgMTAuMy04LjgtNC42IDEuMy04LjQgNC4zLTEwLjMgOC44eiIvPjwvc3ZnPg%3D%3D)](CHILL.md)
 
 [Documentation wiki](https://github.com/JustBeanie/timer-panel-card/wiki) · [Quick start](#quick-start) · [Configuration](https://github.com/JustBeanie/timer-panel-card/wiki/Configuration) · [Examples](https://github.com/JustBeanie/timer-panel-card/wiki/Examples) · [Troubleshooting](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting)
 
