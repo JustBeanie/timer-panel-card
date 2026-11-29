@@ -24,6 +24,11 @@ function capitalise(text) {
   return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
 }
 
+function setText(element, value) {
+  const text = String(value);
+  if (element.textContent !== text) element.textContent = text;
+}
+
 /* "0:30:00" / "1:05:09" / 90 -> seconds. HA hands timers back as H:MM:SS strings. */
 function toSeconds(value) {
   if (typeof value === "number") return Number.isFinite(value) && value >= 0 ? value : null;
@@ -67,6 +72,7 @@ class TimerPanelCard extends HTMLElement {
     this.attachShadow({ mode: "open" });
     this._interval = null;
     this._els = null;
+    this._countdownTimer = null;
   }
 
   static getStubConfig(hass, entities = [], entitiesFallback = []) {
@@ -104,7 +110,7 @@ class TimerPanelCard extends HTMLElement {
       ...config,
     };
     this._buttonList = undefined;
-    this._update();
+    this._update(true);
   }
 
   set hass(hass) {
@@ -112,13 +118,14 @@ class TimerPanelCard extends HTMLElement {
     this._update();
   }
 
-  _update() {
+  _update(forceCountdown = false) {
     if (!this._config || !this._hass?.states) {
+      this._countdownTimer = null;
       this._stop();
       return;
     }
     if (!this._els) this._build();
-    this._render();
+    this._render(forceCountdown);
   }
 
   getCardSize() {
@@ -132,7 +139,7 @@ class TimerPanelCard extends HTMLElement {
   }
 
   connectedCallback() {
-    this._update();
+    this._update(true);
   }
 
   disconnectedCallback() {
@@ -306,7 +313,7 @@ class TimerPanelCard extends HTMLElement {
     });
   }
 
-  _render() {
+  _render(forceCountdown) {
     const cfg = this._config;
     const els = this._els;
     const timer = this._hass.states[cfg.timer];
@@ -314,30 +321,41 @@ class TimerPanelCard extends HTMLElement {
     const state = timer?.state;
     const unavailable = !timer || UNAVAILABLE_STATES.has(state);
     const running = state === ACTIVE || state === PAUSED;
-    els.name.textContent = this._title(timer, device);
-    els.icon.setAttribute("icon", cfg.icon || timer?.attributes.icon || "mdi:timer-outline");
+    setText(els.name, this._title(timer, device));
+    const icon = String(cfg.icon || timer?.attributes.icon || "mdi:timer-outline");
+    if (els.icon.getAttribute("icon") !== icon) els.icon.setAttribute("icon", icon);
     els.secondary.classList.toggle("missing", unavailable);
+    let secondary;
     if (!timer) {
-      els.secondary.textContent = cfg.timer === TIMER_PLACEHOLDER
+      secondary = cfg.timer === TIMER_PLACEHOLDER
         ? "Choose a timer helper in the card editor"
         : `Entity not found: ${cfg.timer}`;
     } else if (unavailable) {
-      els.secondary.textContent = "Timer unavailable";
+      secondary = "Timer unavailable";
     } else {
-      els.secondary.textContent = this._secondaryText(timer, device);
+      secondary = this._secondaryText(timer, device);
     }
+    setText(els.secondary, secondary);
     const buttonList = running ? cfg.running_buttons : cfg.idle_buttons;
     this._renderButtons(unavailable ? null : buttonList);
 
-    els.footer.textContent = cfg.footer || "";
-    els.footer.hidden = !cfg.footer || unavailable;
-    els.time.hidden = !running;
-    const deviceOn = !unavailable && device && !OFF_STATES.has(device.state);
-    els.card.style.setProperty(
-      "--panel-color",
-      deviceOn ? "var(--state-active-color, var(--primary-color))" : "var(--secondary-text-color)"
-    );
-    this._syncCountdown(timer);
+    setText(els.footer, cfg.footer || "");
+    els.footer.toggleAttribute("hidden", !cfg.footer || unavailable);
+    els.time.toggleAttribute("hidden", !running);
+
+    // The interval handles elapsed time. Repaint here only when an input changes.
+    const previous = this._countdownTimer;
+    const timeAttribute = state === ACTIVE ? "finishes_at" : "remaining";
+    this._countdownTimer = timer;
+    if (forceCountdown || previous === null || state !== previous?.state ||
+      (running && (timer.attributes.duration !== previous.attributes.duration ||
+        timer.attributes[timeAttribute] !== previous.attributes[timeAttribute]))) {
+      this._syncCountdown(timer);
+    }
+    if (els.track.hidden) {
+      const deviceOn = !unavailable && device && !OFF_STATES.has(device.state);
+      this._setPanelColor(deviceOn ? "var(--state-active-color, var(--primary-color))" : "var(--secondary-text-color)");
+    }
   }
 
   /* Title: a typed `name` wins, then the device's name, then the timer's. Since 2026.11 Home
@@ -399,11 +417,16 @@ class TimerPanelCard extends HTMLElement {
     return new Date(timestamp).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
   }
 
+  _setPanelColor(color) {
+    const { style } = this._els.card;
+    if (style.getPropertyValue("--panel-color") !== color) style.setProperty("--panel-color", color);
+  }
+
   _paintCountdown(timer) {
     const els = this._els;
     const state = timer?.state;
     if (state !== ACTIVE && state !== PAUSED) {
-      els.track.hidden = true;
+      els.track.toggleAttribute("hidden", true);
       return false;
     }
 
@@ -411,8 +434,8 @@ class TimerPanelCard extends HTMLElement {
       ? (Date.parse(timer.attributes.finishes_at) - Date.now()) / 1000
       : toSeconds(timer.attributes.remaining);
     if (!Number.isFinite(remaining)) {
-      els.time.textContent = "—";
-      els.track.hidden = true;
+      setText(els.time, "—");
+      els.track.toggleAttribute("hidden", true);
       return false;
     }
 
@@ -424,10 +447,11 @@ class TimerPanelCard extends HTMLElement {
     if (remaining <= this._config.warn_seconds) color = "var(--error-color)";
     else if (remaining <= this._config.caution_seconds) color = "var(--warning-color)";
 
-    els.card.style.setProperty("--panel-color", color);
-    els.time.textContent = formatRemaining(remaining);
-    els.track.hidden = false;
-    els.fill.style.width = `${(ratio * 100).toFixed(2)}%`;
+    this._setPanelColor(color);
+    setText(els.time, formatRemaining(remaining));
+    els.track.toggleAttribute("hidden", false);
+    const width = `${Number((ratio * 100).toFixed(2))}%`;
+    if (els.fill.style.width !== width) els.fill.style.width = width;
     return state === ACTIVE && remaining > 0;
   }
 
@@ -602,19 +626,25 @@ class TimerPanelCardEditor extends HTMLElement {
   _update() {
     if (!this._config || !this._hass) return;
     if (!this._forms) this._build();
+    for (const form of this.shadowRoot.querySelectorAll("ha-form")) form.hass = this._hass;
 
-    const { timer, device, ...display } = this._config;
+    const { timer, device } = this._config;
     const states = this._hass.states;
     const selectedTimer = timer === TIMER_PLACEHOLDER && !states[timer] ? undefined : timer;
-    this._setForm(this._forms.entities, { timer: selectedTimer, device });
-    const displayData = Object.fromEntries(DISPLAY_FIELDS.map(({ name }) => [name, display[name]]));
-    const composedTitle = display.name != null && typeof display.name !== "string";
+    const entityForm = this._forms.entities;
+    if (!entityForm.data || entityForm.data.timer !== selectedTimer || entityForm.data.device !== device) {
+      entityForm.data = { timer: selectedTimer, device };
+    }
+    this._noTimers.toggleAttribute("hidden", Object.keys(states).some((id) => id.startsWith("timer.")));
+
+    // Keep the selectors current without rewriting the rows on state updates.
+    if (this._renderedConfig === this._config) return;
+    this._renderedConfig = this._config;
+    const displayData = Object.fromEntries(DISPLAY_FIELDS.map(({ name }) => [name, this._config[name]]));
+    const composedTitle = displayData.name != null && typeof displayData.name !== "string";
     if (composedTitle) delete displayData.name;
-    this._setForm(this._forms.display, displayData);
-    this.shadowRoot.querySelector(".composed-title").hidden = !composedTitle;
-    this.shadowRoot.querySelector(".no-timers").hidden = Object.keys(states).some(
-      (id) => id.startsWith("timer.")
-    );
+    this._setFormData(this._forms.display, displayData);
+    this.shadowRoot.querySelector(".composed-title").toggleAttribute("hidden", !composedTitle);
     this._updateButtons("idle_buttons");
     this._updateButtons("running_buttons");
   }
@@ -677,6 +707,7 @@ class TimerPanelCardEditor extends HTMLElement {
     for (const [key, form] of Object.entries(this._forms)) {
       this.shadowRoot.querySelector(`.${key}`).append(form);
     }
+    this._noTimers = this.shadowRoot.querySelector(".no-timers");
     for (const group of ["idle_buttons", "running_buttons"]) {
       this._group(group).querySelector("button").addEventListener("click", () => {
         const list = this._buttons(group);
@@ -690,6 +721,7 @@ class TimerPanelCardEditor extends HTMLElement {
 
   _form(schema, change) {
     const form = document.createElement("ha-form");
+    form.hass = this._hass;
     form.schema = schema;
     form.computeLabel = ({ name }) => FIELD_LABELS[name];
     form.computeHelper = ({ name }) => FIELD_HELP[name];
@@ -701,8 +733,7 @@ class TimerPanelCardEditor extends HTMLElement {
     return form;
   }
 
-  _setForm(form, data) {
-    form.hass = this._hass;
+  _setFormData(form, data) {
     if (JSON.stringify(form.data) !== JSON.stringify(data)) form.data = data;
   }
 
@@ -719,7 +750,7 @@ class TimerPanelCardEditor extends HTMLElement {
     const list = this._buttons(group);
     const section = this._group(group);
     const rows = section.querySelector(".rows");
-    section.querySelector("small").textContent = String(list.length);
+    setText(section.querySelector("small"), list.length);
     while (rows.children.length > list.length) rows.lastElementChild.remove();
     list.forEach((button, index) => {
       let row = rows.children[index];
@@ -727,20 +758,21 @@ class TimerPanelCardEditor extends HTMLElement {
         row = this._buttonRow(group, index);
         rows.append(row);
       }
-      row.querySelector("summary").textContent = button?.label || button?.icon || `Button ${index + 1}`;
+      setText(row.querySelector("summary"), button?.label || button?.icon || `Button ${index + 1}`);
       const form = row.querySelector("ha-form");
       const action = editorAction(button?.action);
       const actionKind = action.action;
-      form.schema = actionKind === "more-info"
+      const schema = actionKind === "more-info"
         ? MORE_INFO_FIELDS
         : actionKind === "url" ? URL_FIELDS : BUTTON_FIELDS;
+      if (form.schema !== schema) form.schema = schema;
       const data = { label: button?.label, icon: button?.icon, style: button?.style ?? "outline", action };
       if (actionKind === "more-info") data.more_info_entity = action.entity;
       if (actionKind === "url") data.same_tab = action.new_tab === false;
-      row.querySelector(".legacy-action").hidden = UI_ACTIONS.includes(actionKind);
-      this._setForm(form, data);
-      row.querySelector(".move-up").disabled = index === 0;
-      row.querySelector(".move-down").disabled = index === list.length - 1;
+      row.querySelector(".legacy-action").toggleAttribute("hidden", UI_ACTIONS.includes(actionKind));
+      this._setFormData(form, data);
+      row.querySelector(".move-up").toggleAttribute("disabled", index === 0);
+      row.querySelector(".move-down").toggleAttribute("disabled", index === list.length - 1);
     });
   }
 

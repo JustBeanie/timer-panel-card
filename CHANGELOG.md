@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- Keep countdown updates on the one-second tick between timer changes and avoid rewriting unchanged card content.
+- Keep the visual editor's selectors current without rewriting preset rows on unrelated state updates.
+- Clarify the Timer helper and Timer List distinction and document the Home Assistant 2026.12 timer adjustment behavior.
+
 ## [1.1.1] - 2026-11-17
 
 - Include dark theme screenshots of the card picker and visual editor in the released README for Marketplace.

@@ -22,8 +22,10 @@ countdown and progress bar when running, and the device's status alongside it.
 
 [Documentation wiki](https://github.com/JustBeanie/timer-panel-card/wiki) · [Quick start](#quick-start) · [Configuration](https://github.com/JustBeanie/timer-panel-card/wiki/Configuration) · [Examples](https://github.com/JustBeanie/timer-panel-card/wiki/Examples) · [Troubleshooting](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting)
 
-**Before you start:** Home Assistant 2024.11 or newer and a Timer helper. Set up the panel in
-the dashboard card picker. Device shutdown and notifications use separate Home Assistant automations.
+**Before you start:** Home Assistant 2024.11 or newer and a Timer helper (`timer.*`). Set up the
+panel in the dashboard card picker. Device shutdown and notifications use separate Home Assistant
+automations. Home Assistant voice satellite timers use the separate
+[Timer List integration](https://rc.home-assistant.io/integrations/timer_list/) (`timer_list.*`).
 
 ## Quick start
 
