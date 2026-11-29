@@ -1,6 +1,6 @@
 /*! timer-panel-card — one panel per timer: live countdown, drain bar, state-aware controls. MIT. */
 
-const VERSION = "1.1.1";
+const VERSION = "1.1.2";
 
 console.info(
   `%c TIMER-PANEL-CARD %c ${VERSION} `,
