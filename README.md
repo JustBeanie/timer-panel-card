@@ -20,7 +20,7 @@ countdown and progress bar when running, and the device's status alongside it.
 [![Open Timer Panel Card in Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JustBeanie&repository=timer-panel-card&category=frontend)
 [![cortisol: low](https://img.shields.io/badge/cortisol-low-6B8F71?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTQgMjFjLS42LTYgMi4yLTExLjYgOS0xNC41IDMtMS4zIDUuOC0xLjYgNy0xLjUuNCA0LjgtMS4yIDkuNi01IDEyLjQtMi43IDItNiAyLjYtOC42IDIuMUw0IDIxem0yLjItMi4zYzIuNi0zLjggNi02LjcgMTAuMy04LjgtNC42IDEuMy04LjQgNC4zLTEwLjMgOC44eiIvPjwvc3ZnPg%3D%3D)](CHILL.md)
 
-[Documentation](https://justbeanie.github.io/timer-panel-card/) · [Try the card](https://justbeanie.github.io/timer-panel-card/#demo) · [Wiki](https://github.com/JustBeanie/timer-panel-card/wiki) · [Quick start](#quick-start) · [Configuration](https://github.com/JustBeanie/timer-panel-card/wiki/Configuration) · [Examples](https://github.com/JustBeanie/timer-panel-card/wiki/Examples) · [Troubleshooting](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting)
+[Documentation](https://justbeanie.github.io/timer-panel-card/) · [Try the card](https://justbeanie.github.io/timer-panel-card/#demo) · [Quick start](#quick-start) · [Configuration](https://justbeanie.github.io/timer-panel-card/configuration/) · [Examples](https://justbeanie.github.io/timer-panel-card/examples/) · [Troubleshooting](https://justbeanie.github.io/timer-panel-card/troubleshooting/)
 
 **Before you start:** Home Assistant 2024.11 or newer and a Timer helper (`timer.*`). Set up the
 panel in the dashboard card picker. Device shutdown and notifications use separate Home Assistant
@@ -38,9 +38,9 @@ Timer Panel Card is included in the default catalog. **Marketplace is built into
 2. Search for **Timer Panel Card** and open it.
 3. Download the card, then refresh your browser.
 
-Can't find it yet? [Refresh the catalog or add the repository manually](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting#cannot-find-the-card-in-hacs).
+Can't find it yet? [Refresh the catalog or add the repository manually](https://justbeanie.github.io/timer-panel-card/troubleshooting/#cannot-find-the-card-in-hacs).
 For advanced setups that manage JavaScript resources directly, see
-[manual resource installation](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting#manual-resource-installation).
+[manual resource installation](https://justbeanie.github.io/timer-panel-card/troubleshooting/#manual-resource-installation).
 
 ### 2. Choose a timer
 
@@ -65,11 +65,11 @@ name such as **Kitchen** and save it.
 Tap the header to open Home Assistant's timer controls. Press **Cancel** to return to the preset.
 
 If you see “Custom element doesn't exist” or “Entity not found,” follow the
-[troubleshooting steps](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting).
+[troubleshooting steps](https://justbeanie.github.io/timer-panel-card/troubleshooting/).
 
 ## Help and contributing
 
-- [Troubleshooting](https://github.com/JustBeanie/timer-panel-card/wiki/Troubleshooting)
+- [Troubleshooting](https://justbeanie.github.io/timer-panel-card/troubleshooting/)
 - [Report a bug or suggest an improvement](https://github.com/JustBeanie/timer-panel-card/issues/new/choose)
 - [Changelog](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
