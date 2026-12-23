@@ -5,7 +5,7 @@ Reviewed 2026-11-16 against the projects' published documentation and the
 This is a documentation comparison, not an installation or performance benchmark.
 
 **Yes, other cards already cover much of this card's behavior.** A live countdown, draining bar,
-presets, and state-dependent actions are not unique features. Timer Panel Card is a small,
+presets, and state-dependent actions are not unique features. Timer Panel Card is a small
 presentation of one existing timer and an optional companion entity, with visual and YAML editing.
 
 | Option | Overlap and strengths | When to choose it |

@@ -1,5 +1,4 @@
 ---
-title: Timer Panel Card
 template: home.html
 hide:
   - toc
