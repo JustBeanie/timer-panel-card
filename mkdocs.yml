@@ -1,0 +1,38 @@
+site_name: Timer Panel Card
+site_url: https://justbeanie.github.io/timer-panel-card/
+site_description: Install and configure a Home Assistant dashboard card with a live countdown, progress bar, and timer controls.
+repo_url: https://github.com/JustBeanie/timer-panel-card
+repo_name: JustBeanie/timer-panel-card
+theme:
+  name: material
+  custom_dir: overrides
+  logo: sunrise.svg
+  favicon: sunrise.svg
+  font: false
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.top
+extra_css:
+  - sunrise.css
+hooks:
+  - scripts/docs.py
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - Quick start: quick-start.md
+  - Configuration: configuration.md
+  - Examples: examples.md
+  - Troubleshooting: troubleshooting.md
+  - Compare timer cards: alternatives.md
+  - Publishing: publishing.md

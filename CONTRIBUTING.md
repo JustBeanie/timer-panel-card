@@ -70,3 +70,21 @@ Oversized or unexplained changes may be closed without a full review.
 
 Everyone taking part in this project is expected to follow the
 [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Preview the documentation
+
+From the repository root, run these commands in a Python virtual environment.
+
+```sh
+python -m pip install -r requirements-docs.txt
+python -m mkdocs serve
+```
+
+Open http://127.0.0.1:8000/ and try the 15-second preset. Check the guides with
+`python -m mkdocs build --strict`. The site builds from `docs/` and uses the
+actual card in `dist/` and YAML files in `examples/`. The GitHub wiki is a
+separate copy. Edits to it do not change the site.
+
+The Documentation workflow checks pull requests. To publish from main,
+select **GitHub Actions** under **Settings > Pages > Build and deployment**
+before merging. A manual workflow run on main also deploys the site.

@@ -1,0 +1,72 @@
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0a1428;
+  --md-default-fg-color: #e1e6f5;
+  --md-default-fg-color--light: #b2c1dc;
+  --md-primary-fg-color: #071022;
+  --md-primary-bg-color: #fff1dc;
+  --md-typeset-a-color: #ffa184;
+  --md-accent-fg-color: #ffd6ad;
+  --md-code-bg-color: #050f21;
+  --md-code-fg-color: #eef2ff;
+  --md-footer-bg-color: #070f21;
+}
+.md-header { border-bottom: 1px solid #283654; }
+.md-header__button.md-logo img { width: 1.65rem; height: 1.65rem; }
+.md-typeset :is(h1,h2,h3) { color: #fff0db; font-weight: 700; letter-spacing: -.025em; }
+.md-typeset pre > code, .md-typeset table:not([class]) {
+  border-radius: .5rem;
+  border: 1px solid #293a5a;
+}
+.md-typeset .cover { margin: 0; }
+.cover img { display: block; width: 100%; border-radius: .8rem; }
+.md-main__inner:has(.cover) { margin-top: .7rem; }
+.md-typeset .preview {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, .95fr);
+  gap: clamp(1.2rem, 6vw, 5rem);
+  align-items: center;
+  padding: 2rem 0;
+  border-bottom: 1px solid #293a5a;
+  scroll-margin-top: 4rem;
+}
+.preview h2, .preview p:last-child { margin: 0; }
+.md-typeset .md-button {
+  color: #ffa184;
+  padding: .55rem .85rem;
+  border-radius: .45rem;
+  margin: .25rem .25rem 0 0;
+}
+.md-typeset .md-button--primary {
+  background: #ff9875;
+  border-color: #ff9875;
+  color: #081326;
+}
+.md-typeset .md-button:is(:hover,:focus) {
+  color: #081326;
+  background: #ffd6ad;
+  border-color: #ffd6ad;
+}
+#simulator timer-panel-card {
+  display: block;
+  background: #14213c;
+  border: 1px solid #38476a;
+  border-radius: 16px;
+  font-size: 16px;
+  --primary-color: #ffab82;
+  --primary-text-color: #fff1de;
+  --secondary-text-color: #bbc8e2;
+  --divider-color: #48597b;
+  --secondary-background-color: #233456;
+  --warning-color: #ffda66;
+  --error-color: #ff8294;
+}
+.preview .note { text-align: center; color: #b0bfdd; font-size: .7rem; padding-top: .6rem; }
+#message:not(:empty) { display: block; color: #ffb690; }
+@media (max-width: 48rem) {
+  .md-typeset .preview { grid-template-columns: minmax(0,1fr); padding: 1.2rem 0; }
+  .md-typeset .cover { margin-inline: -.8rem; }
+  .cover img { border-radius: 0; }
+  .md-main__inner:has(.cover) { margin-top: 0; }
+  .md-content__inner:has(.cover)::before { display: none; }
+  .md-typeset .md-button { padding: .5rem .65rem; font-size: .74rem; }
+}
