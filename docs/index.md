@@ -3,9 +3,22 @@ template: home.html
 hide:
   - toc
   - navigation
+hero:
+  title: Timer Panel
+  accent: Card
+  text: A Home Assistant dashboard card that starts, pauses and counts down your timers.
+  size: [1942, 809]
+  layers: # scripts/layers.py makes them
+    - layers/sky.webp
+    - layers/range.webp
+    - layers/shore.webp
+    - layers/clock.webp
+  actions:
+    - label: Install the card
+      url: quick-start/
+    - label: Try the countdown
+      url: "#demo"
 ---
-
-<h1 class="cover"><img src="sunrise.webp" width="1942" height="809" alt="Timer Panel Card for Home Assistant"></h1>
 
 <section class="preview" id="demo" markdown="1">
 <div markdown="1">
@@ -14,8 +27,7 @@ hide:
 
 Start a kitchen timer, pause it, or cancel it to bring the presets back. Choose **15 sec** to see the progress bar change color before the timer ends.
 
-[Install the card](quick-start.md){ .md-button .md-button--primary }
-[Copy an example](examples.md){ .md-button }
+[Copy an example](examples.md)
 
 </div>
 <div>
