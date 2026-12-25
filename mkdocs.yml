@@ -14,6 +14,8 @@ plugins:
   - material/search
   - beanie:
       yarn: ember
+      card: card.jpg
+      card_alt: An alarm clock showing 25:00 on a snowy rock, in front of mountains at sunrise
 extra_css:
   - sunrise.css
 hooks:
